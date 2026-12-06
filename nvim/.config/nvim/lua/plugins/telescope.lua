@@ -8,7 +8,20 @@ return {
 		},
 		config = function()
 			local telescope = require("telescope")
+			local lsp_picker = {
+				reuse_win = true,
+				trim_text = true,
+				path_display = { "filename_first" },
+				theme = "dropdown",
+				layout_config = { width = 0.7, height = 0.4 },
+			}
 			telescope.setup({
+				pickers = {
+					lsp_type_definitions = lsp_picker,
+					lsp_definitions = lsp_picker,
+					lsp_implementations = lsp_picker,
+					lsp_references = vim.tbl_extend("force", lsp_picker, { include_declaration = false }),
+				},
 				extensions = {
 					["ui-select"] = {
 						require("telescope.themes").get_cursor({

@@ -28,6 +28,7 @@ stow_folder() {
 			[ -d "$HOME/$name" ] || {
 				mkdir "$HOME/$name"
 			}
+			find $HOME/$name -xtype l -delete
 			stow -t "$HOME/$name" -d "$1" -R "$name"
 		fi
 	done

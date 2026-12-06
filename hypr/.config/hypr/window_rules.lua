@@ -7,6 +7,13 @@ hl.window_rule({
 	fullscreen = false,
 })
 hl.window_rule({
+	name = "steam float children",
+	match = {
+		class = "^steam$",
+	},
+	float = true,
+})
+hl.window_rule({
 	name = "steam prevent float",
 	match = {
 		initial_title = "^Steam$",

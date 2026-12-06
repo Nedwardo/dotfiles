@@ -9,7 +9,7 @@ hl.window_rule({
 hl.window_rule({
 	name = "steam prevent float",
 	match = {
-		initial_class = "^steam$",
+		initial_title = "^Steam$",
 	},
 	float = false,
 })

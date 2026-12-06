@@ -58,6 +58,7 @@ M.formatters_by_ft = {
 	json = { "prettier" },
 	sh = { "shfmt" },
 	nix = { "nixfmt" },
+	-- html = { "prettier" },
 }
 
 M.formatter_config = {

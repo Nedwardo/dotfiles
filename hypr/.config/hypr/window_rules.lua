@@ -7,18 +7,19 @@ hl.window_rule({
 	fullscreen = false,
 })
 hl.window_rule({
-	name = "steam float children",
-	match = {
-		class = "^steam$",
-	},
-	float = true,
-})
-hl.window_rule({
 	name = "steam prevent float",
 	match = {
-		initial_title = "^Steam$",
+		initial_title = "^Steam",
 	},
 	float = false,
+})
+hl.window_rule({
+	name = "steam float children",
+	match = {
+		class = "^steam.*",
+		initial_title = "negative:^Steam$",
+	},
+	float = true,
 })
 hl.window_rule({
 	name = "qBittorrent",
@@ -30,7 +31,7 @@ hl.window_rule({
 hl.window_rule({
 	name = "hexchat",
 	match = {
-		class = "^Hexchat$",
+		class = "Hexchat",
 	},
 	workspace = "10 silent",
 })

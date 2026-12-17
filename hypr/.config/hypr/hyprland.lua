@@ -11,6 +11,11 @@ local inactive_border = "rgba(595959aa)"
 -- ###############
 require("window_rules")
 
+-- #################################
+-- ### Monitor + Workspace rules ###
+-- #################################
+require("monitors")
+
 -- ##################
 -- ### Appearance ###
 -- ##################

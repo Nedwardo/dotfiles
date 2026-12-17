@@ -148,7 +148,6 @@ map("n", "gD", vim.lsp.buf.declaration, { desc = "Go to declaration" })
 map("n", "gi", telescope.lsp_implementations, { desc = "Go to implementation" })
 map("n", "gp", telescope.lsp_definitions, { desc = "Go to definition" })
 map("n", "gP", vim.lsp.buf.declaration, { desc = "Go to declaration" })
-map("n", "gr", "<cmd>Telescope lsp_references<CR>", { desc = "Go to references" })
 map("n", "gt", telescope.lsp_type_definitions, { desc = "Go to type definition" })
 map("n", "U", vim.lsp.buf.hover, { desc = "Hover documentation" })
 
@@ -236,6 +235,11 @@ map({ "i", "s" }, "<c-j>", function()
 		ls.expand_or_jump(-1)
 	end
 end, { silent = true })
+
+-- ###########
+-- ### Oil ###
+-- ###########
+map("n", "<leader>b", "<cmd>Oil<cr>", { desc = "Open parent directory" })
 
 -- ##################
 -- ### Treesitter ###

@@ -2,14 +2,18 @@ local M = {}
 
 M.servers = {
 	basedpyright = {
-		disableOrganizeImports = true,
-		analysis = {
-			typeCheckingMode = "strict",
-			diagnosticSeverityOverrides = {
-				reportMissingTypeArgument = false,
+		settings = {
+			basedpyright = {
+				disableOrganizeImports = true,
+				analysis = {
+					typeCheckingMode = "strict",
+					diagnosticSeverityOverrides = {
+						reportMissingTypeArgument = false,
+					},
+					autoImportCompletions = false,
+					ignore = { "*" },
+				},
 			},
-			autoImportCompletions = false,
-			ignore = { "*" },
 		},
 	},
 	ruff = {},
@@ -94,7 +98,7 @@ function M.setup_formatting()
 		formatters = M.formatter_config,
 		format_on_save = {
 			timeout_ms = 3000,
-			lsp_fallback = true,
+			lsp_format = "fallback",
 		},
 	})
 end

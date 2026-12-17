@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 [ -n "$DOTFILES_DIR" ] && [ -d "$DOTFILES_DIR" ] || {
 	echo "DOTFILES_DIR not set or missing" >&2
 	exit 1
@@ -25,10 +25,12 @@ stow_folder() {
 			echo "Running command: sudo stow -t / -d \"$1\" -R system"
 			sudo stow -t / -d "$1" -R system -v
 		else
-			[ -d "$HOME/$name" ] || {
-				mkdir "$HOME/$name"
-			}
-			find $HOME/$name -xtype l -delete
+			for sub in "$path"*/; do
+				target="$HOME/$name/$(basename "$sub")"
+				mkdir -p "$HOME/$name/$target"
+				find "$target" -xtype l -delete
+			done
+			find "$HOME/$name" -maxdepth 1 -xtype l -delete
 			stow -t "$HOME/$name" -d "$1" -R "$name"
 		fi
 	done

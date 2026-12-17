@@ -237,11 +237,6 @@ map({ "i", "s" }, "<c-j>", function()
 	end
 end, { silent = true })
 
--- ############
--- ### yazi ###
--- ############
-map("n", "<leader>b", "<cmd>Yazi cwd<cr>", { desc = "Toggle yazi" })
-
 -- ##################
 -- ### Treesitter ###
 -- ##################
